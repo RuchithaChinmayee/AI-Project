@@ -1,0 +1,28 @@
+body {
+    font-family: Arial;
+    background: #f4f7fb;
+    text-align: center;
+    padding: 40px;
+}
+
+textarea {
+    width: 60%;
+    height: 100px;
+    padding: 10px;
+}
+
+button {
+    margin: 10px;
+    padding: 10px 20px;
+    background: #2c7be5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+#output {
+    margin-top: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+}

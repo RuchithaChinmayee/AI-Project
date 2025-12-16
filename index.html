@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Health Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>AI-Powered Health Assistant</h1>
+
+<textarea id="symptoms" placeholder="Enter symptoms or use voice..."></textarea>
+
+<br>
+<button onclick="startVoice()">🎤 Voice Input</button>
+<button onclick="analyze()">Analyze</button>
+
+<div id="output"></div>
+
+<script>
+function analyze() {
+    let symptoms = document.getElementById("symptoms").value;
+
+    fetch("/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "symptoms=" + symptoms
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("output").innerText = data.result;
+    });
+}
+
+function startVoice() {
+    const recognition = new webkitSpeechRecognition();
+    recognition.lang = "en-US";
+    recognition.start();
+
+    recognition.onresult = function(event) {
+        document.getElementById("symptoms").value = event.results[0][0].transcript;
+    };
+}
+</script>
+
+</body>
+</html>
